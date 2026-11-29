@@ -186,3 +186,8 @@ educational purposes.
 EOFcat > .gitattributes <<'EOF'
 * text=auto
 *.sh text eol=lf
+
+## Learning Resources
+
+- https://missing.csail.mit.edu/2026/
+- https://git-scm.com/book/en/v2
