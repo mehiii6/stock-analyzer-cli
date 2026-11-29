@@ -1,4 +1,3 @@
-
 import argparse
 import csv
 from statistics import mean
@@ -17,8 +16,7 @@ def load_prices(file_path: str) -> list[float]:
 
 def calculate_returns(prices: list[float]) -> list[float]:
     return [
-        (prices[i] - prices[i - 1]) / prices[i - 1] * 100
-        for i in range(1, len(prices))
+        (prices[i] - prices[i - 1]) / prices[i - 1] * 100 for i in range(1, len(prices))
     ]
 
 
@@ -33,20 +31,11 @@ def analyze_prices(prices: list[float]) -> dict:
 
 
 def main():
-    parser = argparse.ArgumentParser(
-        description="Stock Analyzer CLI"
-    )
+    parser = argparse.ArgumentParser(description="Stock Analyzer CLI")
 
-    parser.add_argument(
-        "file",
-        help="Path to the stock CSV file"
-    )
+    parser.add_argument("file", help="Path to the stock CSV file")
 
-    parser.add_argument(
-        "--daily",
-        action="store_true",
-        help="Show daily returns"
-    )
+    parser.add_argument("--daily", action="store_true", help="Show daily returns")
 
     args = parser.parse_args()
 
@@ -61,9 +50,7 @@ def main():
     if args.daily:
         print("\nDaily Returns:")
 
-        for day, value in enumerate(
-            calculate_returns(prices), start=2
-        ):
+        for day, value in enumerate(calculate_returns(prices), start=2):
             print(f"Day {day}: {value:.2f}%")
 
 
