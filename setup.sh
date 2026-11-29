@@ -6,7 +6,12 @@ cd "$(dirname "$0")"
 
 echo "Setting up Stock Analyzer..."
 
-python -m venv .venv
+if [ ! -f .venv/pyvenv.cfg ]; then
+    echo "Creating virtual environment..."
+    python -m venv .venv
+else
+    echo "Virtual environment already exists."
+fi
 
 if [ -f .venv/Scripts/activate ]; then
     source .venv/Scripts/activate
