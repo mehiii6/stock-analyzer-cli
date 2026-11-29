@@ -1,4 +1,4 @@
-# Stock Analyzer CLI
+# Stock Analyzer CLI - Quick Start
 
 A Python command-line tool for analyzing historical
 stock prices from CSV files.
